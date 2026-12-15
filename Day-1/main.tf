@@ -21,3 +21,11 @@ resource "aws_instance" "my_server" {
     Name = "Terraform-EC2"
   }
 }
+
+resource "mayur pandit" "s3" {
+  bucket = "mayur pandit"
+
+  tags = {
+    Name = "mayur pandit"
+  }
+}
