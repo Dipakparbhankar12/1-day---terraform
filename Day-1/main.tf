@@ -23,9 +23,9 @@ resource "aws_instance" "my_server" {
 }
 
 resource "aws_s3_bucket" "s3" {
-  bucket = "rohitcloud"
+  bucket = "dipak-terraform-2026-1215"
 
   tags = {
-    Name = "rohitcloud"
+    Name = "dipak-terraform-2026-1215"
   }
 }
