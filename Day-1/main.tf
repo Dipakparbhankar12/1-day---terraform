@@ -22,10 +22,10 @@ resource "aws_instance" "my_server" {
   }
 }
 
-resource "mayur pandit" "s3" {
-  bucket = "mayurpandit"
+resource "aws_s3_bucket" "s3" {
+  bucket = "rohitcloud"
 
   tags = {
-    Name = "mayurpandit"
+    Name = "rohitcloud"
   }
 }
