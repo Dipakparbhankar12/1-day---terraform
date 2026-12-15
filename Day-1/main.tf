@@ -23,9 +23,9 @@ resource "aws_instance" "my_server" {
 }
 
 resource "mayur pandit" "s3" {
-  bucket = "mayur pandit"
+  bucket = "mayurpandit"
 
   tags = {
-    Name = "mayur pandit"
+    Name = "mayurpandit"
   }
 }
