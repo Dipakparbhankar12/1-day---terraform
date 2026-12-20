@@ -1,1 +1,63 @@
-create a aws instance and vpc id and gorup id key name 
+# Terraform Day-2  create a 
+
+## AWS Resources and Configuration
+
+1. **EC2 Instance**
+   - Resource Name: `aws_instance`
+   - Terraform Name: `ec2`
+   - Instance Name: `dipak-server`
+   - Instance Type: `t3.micro`
+   - Operating System: Ubuntu
+   - Region: `ap-south-1` (Mumbai)
+
+2. **Security Group**
+   - Existing Security Group attached to EC2.
+   - Security Group ID: `sg-09b89e6c72f5cc914`
+
+3. **Key Pair**
+   - Key Pair Name: `mumbai`
+
+4. **Nginx**
+   - Installed using `user_data.sh`
+   - Nginx starts automatically when the instance launches.
+
+## Files Created
+
+1. `provider.tf` – AWS Provider and Region configuration.
+2. `main.tf` – EC2 Instance configuration.
+3. `output.tf` – Displays Public IP, Private IP and Instance ID.
+4. `user_data.sh` – Installs and starts Nginx.
+5. `README.md` – Project documentation.
+
+Workflow
+
+1. Configured AWS Provider.
+2. Created EC2 configuration using Terraform.
+3. Attached an existing Security Group.
+4. Attached an existing Key Pair.
+5. Configured User Data to install Nginx.
+6. Configured Terraform Outputs.
+7. Initialized and validated Terraform.
+8. Planned and applied the Terraform configuration.
+9. Checked the EC2 Instance details and Nginx installation.
+
+## Terraform Commands
+
+- `terraform init`
+- `terraform fmt`
+- `terraform validate`
+- `terraform plan`
+- `terraform apply`
+- `terraform output`
+- `terraform destroy`
+
+## What I Learned
+
+- AWS Provider Configuration
+- EC2 Instance Creation
+- Security Group Attachment
+- Key Pair Configuration
+- Terraform User Data
+- Nginx Installation
+- Terraform Output
+- Terraform Basic Commands
