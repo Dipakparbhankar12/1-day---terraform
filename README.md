@@ -1,4 +1,4 @@
-# Terraform Day-2 Project
+# Terraform Day-1
 
 ## Project: AWS EC2 with Nginx
 
