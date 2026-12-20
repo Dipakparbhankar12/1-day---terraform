@@ -1,8 +1,4 @@
-# Terraform Day-3 Project – AWS EC2 with Nginx
-
-## 1. Project Overview
-
-In this project, I used Terraform to create an AWS EC2 instance and install an Nginx web server automatically.
+# Terraform  – AWS EC2 with Nginx
 
 I used the existing Default VPC and created a new Security Group for the EC2 instance.
 
@@ -20,15 +16,13 @@ I used the existing Default VPC and created a new Security Group for the EC2 ins
 10. Displayed EC2 details using Terraform Outputs.
 
 ## 3. Project Files
-
-| File | Purpose |
+| File 
 |---|---|
 | provider.tf | Configures AWS provider and region |
 | main.tf | Defines VPC data source, Security Group and EC2 |
 | output.tf | Displays Public IP, Private IP and Instance ID |
 | user_data.sh | Installs Nginx and creates a website |
 
-## 4. How I Created This Project
 
 ### Step 1: AWS Provider
 
@@ -70,24 +64,19 @@ Created `user_data.sh` to automatically:
 ### Step 6: Terraform Outputs
 
 Created `output.tf` to display:
-
 - Public IP
 - Private IP
 - Instance ID
 
 ## 5. Terraform Commands
-
-```bash
 terraform init
 terraform fmt
 terraform validate
 terraform plan
 terraform apply
 terraform output
-```
 
 ## 6. Final Result
-
 After successful Terraform execution:
 
 - AWS EC2 instance was created.
@@ -98,7 +87,6 @@ After successful Terraform execution:
 
 I can access the website using:
 
-```text
 http://PUBLIC-IP
 ```
 
@@ -114,20 +102,11 @@ http://PUBLIC-IP
 - Terraform Outputs
 - Terraform Init, Plan, Apply and Validate
 
-## 8. Cleanup
 
-After completing the practical, I can remove Terraform-managed resources using:
-
-```bash
 terraform destroy
-```
-
 This removes the EC2 instance and Security Group created by this project. The existing Default VPC and Key Pair remain safe.
 
----
-
 **Project:** Terraform Day-3
-
 **Cloud Provider:** AWS
 
 **Region:** Mumbai (ap-south-1)
