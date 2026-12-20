@@ -1,0 +1,135 @@
+# Terraform Day-3 Project – AWS EC2 with Nginx
+
+## 1. Project Overview
+
+In this project, I used Terraform to create an AWS EC2 instance and install an Nginx web server automatically.
+
+I used the existing Default VPC and created a new Security Group for the EC2 instance.
+
+## 2. What I Created
+
+1. Used an existing Default VPC.
+2. Created a new Security Group.
+3. Allowed HTTP traffic on port 80.
+4. Allowed SSH traffic on port 22.
+5. Allowed all outgoing traffic.
+6. Created an Ubuntu EC2 instance.
+7. Attached the Security Group to EC2.
+8. Installed Nginx using User Data.
+9. Created a simple website page.
+10. Displayed EC2 details using Terraform Outputs.
+
+## 3. Project Files
+
+| File | Purpose |
+|---|---|
+| provider.tf | Configures AWS provider and region |
+| main.tf | Defines VPC data source, Security Group and EC2 |
+| output.tf | Displays Public IP, Private IP and Instance ID |
+| user_data.sh | Installs Nginx and creates a website |
+
+## 4. How I Created This Project
+
+### Step 1: AWS Provider
+
+Created `provider.tf` and configured the AWS region as `ap-south-1` (Mumbai).
+
+### Step 2: Default VPC
+
+Used Terraform Data Source to find the existing Default VPC.
+
+I did not create a new VPC.
+
+### Step 3: Security Group
+
+Created a new Security Group with these rules:
+
+- Port 80 – HTTP traffic
+- Port 22 – SSH traffic
+- Outbound – All traffic
+
+### Step 4: EC2 Instance
+
+Created an Ubuntu EC2 instance with:
+
+- AMI ID
+- Instance type: t3.micro
+- Existing Key Pair: mumbai
+- Newly created Security Group
+
+### Step 5: User Data
+
+Created `user_data.sh` to automatically:
+
+- Update Ubuntu packages.
+- Install Nginx.
+- Start Nginx service.
+- Enable Nginx on startup.
+- Create a simple HTML website.
+
+### Step 6: Terraform Outputs
+
+Created `output.tf` to display:
+
+- Public IP
+- Private IP
+- Instance ID
+
+## 5. Terraform Commands
+
+```bash
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform output
+```
+
+## 6. Final Result
+
+After successful Terraform execution:
+
+- AWS EC2 instance was created.
+- Security Group was attached.
+- Nginx was installed automatically.
+- A simple website was created.
+- EC2 details were displayed using Terraform Outputs.
+
+I can access the website using:
+
+```text
+http://PUBLIC-IP
+```
+
+## 7. What I Learned
+
+- Terraform Provider
+- Data Source
+- AWS Security Group
+- Ingress and Egress Rules
+- EC2 Instance
+- Resource Dependency
+- User Data
+- Terraform Outputs
+- Terraform Init, Plan, Apply and Validate
+
+## 8. Cleanup
+
+After completing the practical, I can remove Terraform-managed resources using:
+
+```bash
+terraform destroy
+```
+
+This removes the EC2 instance and Security Group created by this project. The existing Default VPC and Key Pair remain safe.
+
+---
+
+**Project:** Terraform Day-3
+
+**Cloud Provider:** AWS
+
+**Region:** Mumbai (ap-south-1)
+
+**Web Server:** Nginx
